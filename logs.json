@@ -1,5 +1,20 @@
 [
   {
+    "generation": 3,
+    "time": "27 Dec 2026, 04:50 AM IST",
+    "old_score": 96.461,
+    "new_score": 96.8144,
+    "error": 1.5928,
+    "status": "PROMOTED",
+    "note": "Improved accuracy from 96.461% to 96.8144% (Error dropped to 1.5928)",
+    "weights": [
+      -0.10198,
+      0.13231,
+      0.10669,
+      0.1104
+    ]
+  },
+  {
     "generation": 2,
     "time": "27 Dec 2026, 12:06 AM IST",
     "old_score": 96.0424,
