@@ -1,5 +1,75 @@
 [
   {
+    "cycle": 1,
+    "time": "27 Dec 2026, 11:31 AM IST",
+    "events": [
+      "Alex wrote in their journal (Mood: 80%).",
+      "Ryan studied and boosted intelligence to 11.",
+      "Maya wrote in their journal (Mood: 82%).",
+      "Zara completed a personal task (Energy: 78%).",
+      "Ryan helped Alex recover from a low mood. (Bond: 61/100, +11)",
+      "Maya and Zara debated logic vs emotions. (Bond: 53/100, +3)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 85,
+        "energy": 85,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Ryan": 61,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 85,
+        "energy": 72,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 61,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 83,
+        "energy": 90,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Zara": 53
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 71,
+        "energy": 78,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Working on a personal simulation task",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Maya": 53
+        }
+      }
+    }
+  },
+  {
     "generation": 4,
     "time": "27 Dec 2026, 09:26 AM IST",
     "old_score": 96.8144,
