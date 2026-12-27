@@ -214,15 +214,57 @@ Type a bot's name (<b>Alex</b>, <b>Ryan</b>, <b>Maya</b>, <b>Zara</b>) to see th
     async function loadWorld() {
       try {
         const res = await fetch('logs.json?t=' + Date.now());
+        if (!res.ok) throw new Error('logs.json not found');
         const logs = await res.json();
-        if (!logs.length) return;
 
-        globalLogs = logs;
-        const latest = logs[0];
-        latestBots = latest.bots_snapshot || {};
+        // Keep only valid 4-bot society logs
+        const validLogs = Array.isArray(logs)
+          ? logs.filter(log => log && log.bots_snapshot && Array.isArray(log.events))
+          : [];
+
+        if (!validLogs.length) {
+          document.getElementById('logs').innerText = 'Waiting for the first 4-bot cycle. Trigger the workflow once from GitHub Actions.';
+          return;
+        }
+
+        globalLogs = validLogs;
+        const latest = validLogs[0];
+        latestBots = latest.bots_snapshot;
 
         document.getElementById('cycleBadge').innerText = `CYCLE #${latest.cycle} • ${latest.time}`;
 
+        // Render 4 bot cards
+        const gridHtml = Object.entries(latestBots).map(([name, b]) => `
+          <div class="bot-card ${b.gender.toLowerCase()}">
+            <div class="bot-name">
+              <span>${name}</span>
+              <span class="gender-badge">${b.gender}</span>
+            </div>
+            <div class="trait">${b.trait}</div>
+            <div class="stat-line">Mood: <b>${b.mood}%</b> | Energy: <b>${b.energy}%</b></div>
+            <div class="stat-line">Intelligence: <b>${b.intelligence}</b></div>
+            <div class="partner-line">${b.partner ? `Married to ${b.partner}` : 'Status: Single'}</div>
+            <div class="activity-box">"${b.activity}"</div>
+          </div>
+        `).join('');
+        document.getElementById('botsGrid').innerHTML = gridHtml;
+
+        // Render timeline
+        const logsHtml = validLogs.map(log => `
+          <div class="log-card">
+            <div class="log-header">
+              <span>Cycle #${log.cycle}</span>
+              <span class="time">${log.time}</span>
+            </div>
+            ${log.events.map(ev => `<div class="event-item ${ev.includes('WEDDING') ? 'wedding' : ''}">• ${ev}</div>`).join('')}
+          </div>
+        `).join('');
+        document.getElementById('logs').innerHTML = logsHtml;
+      } catch (e) {
+        document.getElementById('logs').innerText = 'Could not load logs.json yet. Run the GitHub Actions workflow once and refresh.';
+        console.error(e);
+      }
+    }
         // Render 4 bot cards
         const gridHtml = Object.entries(latestBots).map(([name, b]) => `
           <div class="bot-card ${b.gender.toLowerCase()}">
