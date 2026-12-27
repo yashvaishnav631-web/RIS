@@ -3,25 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Auto-RSI Command Center</title>
+  <title>Auto-RSI Living AI Command Center</title>
   <style>
     * { box-sizing: border-box; }
     body {
-      background: #0b0e14;
+      background: #090d13;
       color: #e6edf3;
       font-family: system-ui, -apple-system, sans-serif;
       margin: 0;
       padding: 16px;
     }
-    .container { max-width: 1150px; margin: auto; }
-    h1 { color: #58a6ff; margin: 0 0 4px 0; font-size: 24px; }
-    .subtitle { color: #8b949e; font-size: 13px; margin-bottom: 18px; }
-    
+    .container { max-width: 1200px; margin: auto; }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    h1 { color: #58a6ff; margin: 0; font-size: 24px; }
+    .subtitle { color: #8b949e; font-size: 13px; margin-top: 4px; }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #13231a;
+      border: 1px solid #2ea043;
+      color: #3fb950;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #3fb950;
+      border-radius: 50%;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .stat-card {
       background: #161b22;
@@ -31,13 +62,25 @@
     }
     .stat-label { color: #8b949e; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
     .stat-value { font-size: 22px; font-weight: bold; margin-top: 6px; color: #3fb950; }
+    .stat-sub { font-size: 11px; color: #8b949e; margin-top: 4px; }
+
+    .mind-bar {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-left: 4px solid #58a6ff;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .mind-bar b { color: #58a6ff; }
 
     .layout {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 16px;
     }
-    @media (max-width: 850px) {
+    @media (max-width: 900px) {
       .layout { grid-template-columns: 1fr; }
     }
 
@@ -47,10 +90,16 @@
       border-radius: 10px;
       padding: 16px;
     }
-    .panel h3 { margin: 0 0 12px 0; font-size: 16px; color: #e6edf3; border-bottom: 1px solid #30363d; padding-bottom: 8px; }
+    .panel h3 {
+      margin: 0 0 12px 0;
+      font-size: 15px;
+      color: #e6edf3;
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 8px;
+    }
 
     /* Activity Logs */
-    .log-list { max-height: 500px; overflow-y: auto; padding-right: 4px; }
+    .log-list { max-height: 520px; overflow-y: auto; padding-right: 4px; }
     .log-card {
       background: #0d1117;
       border: 1px solid #30363d;
@@ -59,13 +108,15 @@
       padding: 12px;
       margin-bottom: 10px;
     }
-    .log-card.kept { border-left-color: #d29922; }
-    .log-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 14px; }
+    .log-card.stable { border-left-color: #d29922; }
+    .log-header { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 14px; }
     .badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: #238636; color: #fff; }
-    .badge.kept { background: #9e6a03; }
+    .badge.stable { background: #9e6a03; }
     .time { color: #8b949e; font-size: 11px; margin: 4px 0 6px 0; }
+    .mode-tag { font-size: 11px; color: #a371f7; font-weight: 600; margin-bottom: 4px; }
     .note { font-size: 13px; color: #c9d1d9; margin-bottom: 6px; }
-    .meta-row { font-size: 11px; color: #79c0ff; font-family: monospace; margin-top: 4px; }
+    .thought { font-size: 12px; color: #8b949e; font-style: italic; margin-bottom: 6px; }
+    .meta-row { font-size: 11px; color: #79c0ff; font-family: monospace; margin-top: 3px; }
     .trials {
       margin-top: 8px;
       padding: 6px 8px;
@@ -78,7 +129,7 @@
 
     /* Chatbot / Test Console */
     .chat-box {
-      height: 360px;
+      height: 380px;
       overflow-y: auto;
       background: #0d1117;
       border: 1px solid #30363d;
@@ -90,11 +141,11 @@
       gap: 8px;
     }
     .msg {
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 8px;
       font-size: 13px;
-      line-height: 1.4;
-      max-width: 90%;
+      line-height: 1.45;
+      max-width: 92%;
       white-space: pre-wrap;
     }
     .msg.bot { background: #1f2937; color: #e6edf3; align-self: flex-start; border: 1px solid #30363d; }
@@ -123,7 +174,7 @@
       background: #21262d;
       color: #c9d1d9;
       border: 1px solid #30363d;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 6px;
       font-size: 11px;
       cursor: pointer;
@@ -133,50 +184,68 @@
 </head>
 <body>
   <div class="container">
-    <h1>🤖 Auto-RSI Command Center</h1>
-    <div class="subtitle">Zero-API • Autonomous Self-Improvement • Live Background Logs & Tester</div>
+    <div class="header-row">
+      <div>
+        <h1>Auto-RSI Living AI Command Center</h1>
+        <div class="subtitle">Zero-API • Self-Adaptive Memory • Autonomous Evolution Logs & Live Tester</div>
+      </div>
+      <div class="live-pill"><span class="dot"></span> AUTONOMOUS MODE</div>
+    </div>
 
     <div class="stats">
       <div class="stat-card">
-        <div class="stat-label">Total Generations</div>
+        <div class="stat-label">Generation</div>
         <div class="stat-value" id="genCount">-</div>
+        <div class="stat-sub" id="modeText">Waiting for cycle...</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Current Best Score</div>
+        <div class="stat-label">Current Accuracy</div>
         <div class="stat-value" id="bestScore">-</div>
+        <div class="stat-sub" id="errorText">Avg Error: -</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Hardest Weak Point</div>
+        <div class="stat-value" id="weakPoint" style="color:#f85149;">-</div>
+        <div class="stat-sub">Prioritized in next cycle</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Last Updated</div>
         <div class="stat-value" id="lastTime" style="font-size:13px; color:#e6edf3;">-</div>
+        <div class="stat-sub" id="weightBox" style="font-family:monospace; color:#79c0ff;">Weights: -</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Current Weights</div>
-        <div class="stat-value" id="weightBox" style="font-size:11px; color:#79c0ff; font-family:monospace;">-</div>
-      </div>
+    </div>
+
+    <div class="mind-bar" id="mindBar">
+      <b>Current Brain Activity:</b> Loading latest autonomous thought...
     </div>
 
     <div class="layout">
       <!-- LEFT: Detailed Background Activity -->
       <div class="panel">
-        <h3>📋 Background Activity & Past History</h3>
+        <h3>Autonomous Activity & Evolution History</h3>
         <div class="log-list" id="logs">Loading logs...</div>
       </div>
 
       <!-- RIGHT: Live Test Chatbot -->
       <div class="panel">
-        <h3>💬 Bot Live Tester (Chatbot)</h3>
+        <h3>Live Bot Tester (Console)</h3>
         <div class="quick-btns">
           <button class="qbtn" onclick="askBot('status')">Status</button>
+          <button class="qbtn" onclick="askBot('mistakes')">Mistakes</button>
           <button class="qbtn" onclick="askBot('test 2.5')">Test x=2.5</button>
           <button class="qbtn" onclick="askBot('test 5')">Test x=5</button>
           <button class="qbtn" onclick="askBot('history')">History</button>
-          <button class="qbtn" onclick="askBot('help')">Help</button>
         </div>
         <div class="chat-box" id="chatBox">
-          <div class="msg bot">Namaste! Main tera live RSI tester hoon.\nYahan type kar:\n• <b>test 3.2</b> (koi bhi number daal kar accuracy check karo)\n• <b>status</b> (current brain info)\n• <b>history</b> (pichle runs ka summary)</div>
+          <div class="msg bot">Hello! I am your live RSI diagnostic console.
+Try these commands:
+• <b>status</b> — view current brain level & mode
+• <b>mistakes</b> — see weak points the bot is actively fixing
+• <b>test 3.2</b> — run a live accuracy check for any number
+• <b>history</b> — view the last 5 evolution cycles</div>
         </div>
         <div class="chat-input-row">
-          <input type="text" id="userInput" placeholder="Type: test 4.5 ya status..." onkeydown="if(event.key==='Enter') sendMessage()" />
+          <input type="text" id="userInput" placeholder="Type: test 4.5, status, mistakes..." onkeydown="if(event.key==='Enter') sendMessage()" />
           <button onclick="sendMessage()">Send</button>
         </div>
       </div>
@@ -202,27 +271,37 @@
         if (!logs.length) return;
 
         globalLogs = logs;
-        latestWeights = logs[0].weights;
+        const latest = logs[0];
+        latestWeights = latest.weights;
 
-        document.getElementById('genCount').innerText = 'Gen #' + logs[0].generation;
-        document.getElementById('bestScore').innerText = logs[0].new_score + '%';
-        document.getElementById('lastTime').innerText = logs[0].time;
-        document.getElementById('weightBox').innerText = `[${latestWeights.join(', ')}]`;
+        document.getElementById('genCount').innerText = 'Gen #' + latest.generation;
+        document.getElementById('modeText').innerText = latest.mode || 'STANDARD';
+        document.getElementById('bestScore').innerText = latest.new_score + '%';
+        document.getElementById('errorText').innerText = 'Avg Error: ' + latest.error;
+        document.getElementById('weakPoint').innerText = latest.worst_point !== undefined ? 'x = ' + latest.worst_point : 'None';
+        document.getElementById('lastTime').innerText = latest.time;
+        document.getElementById('weightBox').innerText = '[' + latestWeights.join(', ') + ']';
+        document.getElementById('mindBar').innerHTML =
+          `<b>Current Brain Thought:</b> ${latest.thought || latest.note} <br><span style="color:#8b949e; font-size:12px;">${latest.next_goal || ''}</span>`;
 
         const html = logs.map(log => {
+          const isStable = log.status === 'STABLE' || log.status === 'KEPT_BEST';
           const trialText = log.sample_trials && log.sample_trials.length
-            ? log.sample_trials.map(t => `Trial #${t.trial}: ${t.score}% (err ${t.error}) → ${t.result}`).join('<br>')
-            : `Mutations tested: ${log.trials_tested || 100}`;
+            ? log.sample_trials.map(t => `Trial #${t.trial}: ${t.score}% (err ${t.error}) -> ${t.result}`).join('<br>')
+            : `Mutations tested: ${log.trials_tested || 150}`;
 
           return `
-            <div class="log-card ${log.status === 'KEPT_BEST' ? 'kept' : ''}">
+            <div class="log-card ${isStable ? 'stable' : ''}">
               <div class="log-header">
                 <span>Generation #${log.generation}</span>
-                <span class="badge ${log.status === 'KEPT_BEST' ? 'kept' : ''}">${log.status}</span>
+                <span class="badge ${isStable ? 'stable' : ''}">${log.status}</span>
               </div>
-              <div class="time">🕒 ${log.time}</div>
+              <div class="time">Time: ${log.time}</div>
+              ${log.mode ? `<div class="mode-tag">Strategy: ${log.mode}</div>` : ''}
               <div class="note">${log.note}</div>
-              <div class="meta-row">Score: ${log.old_score}% → ${log.new_score}% | Avg Error: ${log.error}</div>
+              ${log.thought ? `<div class="thought">"${log.thought}"</div>` : ''}
+              <div class="meta-row">Score: ${log.old_score}% -> ${log.new_score}% | Avg Error: ${log.error}</div>
+              <div class="meta-row">Weak Points Tracked: [${(log.weak_points || []).join(', ')}]</div>
               <div class="meta-row">Weights: [${log.weights.join(', ')}]</div>
               <div class="trials">${trialText}</div>
             </div>
@@ -230,7 +309,7 @@
         }).join('');
         document.getElementById('logs').innerHTML = html;
       } catch (e) {
-        document.getElementById('logs').innerText = 'Logs load nahi hue. Ek baar GitHub Actions se workflow run karo!';
+        document.getElementById('logs').innerText = 'No logs found yet. Trigger one workflow run from GitHub Actions!';
       }
     }
 
@@ -258,7 +337,7 @@
       const text = raw.toLowerCase();
 
       if (!globalLogs.length) {
-        addMsg("Abhi data load nahi hua hai. Pehle GitHub Actions se ek run complete karo.", 'bot');
+        addMsg("No data loaded yet. Run the GitHub Actions workflow first.", 'bot');
         return;
       }
 
@@ -266,16 +345,21 @@
 
       if (text === 'status') {
         addMsg(
-          `📊 <b>Current Status</b>\nGeneration: #${latest.generation}\nAccuracy: ${latest.new_score}%\nAvg Error: ${latest.error}\nWeights: [${latest.weights.join(', ')}]\nLast Run: ${latest.time}`,
+          `<b>Current Brain Status</b>\nGeneration: #${latest.generation}\nMode: ${latest.mode || 'STANDARD'}\nAccuracy: ${latest.new_score}%\nAvg Error: ${latest.error}\nWeights: [${latest.weights.join(', ')}]\nLast Run: ${latest.time}`,
+          'bot'
+        );
+      } else if (text === 'mistakes') {
+        addMsg(
+          `<b>Active Mistake Memory</b>\nHardest Point: x = ${latest.worst_point ?? 'N/A'} (error: ${latest.worst_error ?? 'N/A'})\nTracked Weak Points: [${(latest.weak_points || []).join(', ')}]\n\nThe engine double-weights these points in the next cycle to force self-correction.`,
           'bot'
         );
       } else if (text === 'history') {
         const summary = globalLogs.slice(0, 5).map(l => `• Gen #${l.generation}: ${l.new_score}% (${l.status})`).join('\n');
-        addMsg(`🕒 <b>Last 5 Generations:</b>\n${summary}`, 'bot');
+        addMsg(`<b>Last 5 Generations:</b>\n${summary}`, 'bot');
       } else if (text.startsWith('test') || !isNaN(parseFloat(text))) {
         const numMatch = text.match(/-?\d+(\.\d+)?/);
         if (!numMatch) {
-          addMsg("Koi number do, jaise: <b>test 3.5</b>", 'bot');
+          addMsg("Please provide a number, for example: <b>test 3.5</b>", 'bot');
           return;
         }
         const x = parseFloat(numMatch[0]);
@@ -283,11 +367,11 @@
         const botPred = predict(x, latestWeights);
         const diff = Math.abs(actual - botPred);
         addMsg(
-          `🧪 <b>Live Test for x = ${x}</b>\nAsli Answer: ${actual.toFixed(4)}\nBot ka Guess: ${botPred.toFixed(4)}\nFarq (Error): ${diff.toFixed(4)}\n\n<i>Jitna chhota farq, utna smart bot!</i>`,
+          `<b>Live Test for x = ${x}</b>\nTarget Value: ${actual.toFixed(4)}\nBot Prediction: ${botPred.toFixed(4)}\nAbsolute Error: ${diff.toFixed(4)}\n\n<i>Lower error means higher intelligence.</i>`,
           'bot'
         );
       } else {
-        addMsg("Available commands:\n• <b>status</b> – bot ka current level\n• <b>test 4.2</b> – live accuracy test\n• <b>history</b> – last 5 runs", 'bot');
+        addMsg("Available commands:\n• <b>status</b> — current bot level\n• <b>mistakes</b> — weak points being fixed\n• <b>test 4.2</b> — live accuracy test\n• <b>history</b> — last 5 evolution cycles", 'bot');
       }
     }
 
