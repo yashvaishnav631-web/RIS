@@ -239,21 +239,19 @@ Type a bot's name (<b>Alex</b>, <b>Ryan</b>, <b>Maya</b>, <b>Zara</b>) to see th
         `).join('');
         document.getElementById('botsGrid').innerHTML = gridHtml;
 
-        // Render timeline
-        const logsHtml = logs.map(log => `
-          <div class="log-card">
-            <div class="log-header">
-              <span>Cycle #${log.cycle}</span>
-              <span class="time">${log.time}</span>
+        // Render timeline safely (ignores any old/broken log entries)
+        const logsHtml = logs
+          .filter(log => Array.isArray(log.events) && log.events.length > 0)
+          .map(log => `
+            <div class="log-card">
+              <div class="log-header">
+                <span>Cycle #${log.cycle ?? '?'}</span>
+                <span class="time">${log.time ?? ''}</span>
+              </div>
+              ${log.events.map(ev => `<div class="event-item ${ev.includes('WEDDING') ? 'wedding' : ''}">• ${ev}</div>`).join('')}
             </div>
-            ${log.events.map(ev => `<div class="event-item ${ev.includes('WEDDING') ? 'wedding' : ''}">• ${ev}</div>`).join('')}
-          </div>
-        `).join('');
-        document.getElementById('logs').innerHTML = logsHtml;
-      } catch (e) {
-        document.getElementById('logs').innerText = 'No world data yet. Run the GitHub Actions workflow once!';
-      }
-    }
+          `).join('');
+        document.getElementById('logs').innerHTML = logsHtml || 'Waiting for next cycle events...';
 
     function addMsg(text, type) {
       const box = document.getElementById('chatBox');
