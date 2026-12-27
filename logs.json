@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "27 Dec 2026, 04:27 PM IST",
+    "events": [
+      "Alex wrote in their journal (Mood: 79%).",
+      "Ryan wrote in their journal (Mood: 82%).",
+      "Maya rested and recovered energy to 100%.",
+      "Zara rested and recovered energy to 100%.",
+      "Zara and Ryan debated logic vs emotions. (Bond: 52/100, +2)",
+      "Maya and Alex debated logic vs emotions. (Bond: 55/100, +5)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 81,
+        "energy": 85,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Ryan": 50,
+          "Maya": 55,
+          "Zara": 50
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 83,
+        "energy": 80,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 50,
+          "Maya": 50,
+          "Zara": 52
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 85,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 55,
+          "Ryan": 50,
+          "Zara": 50
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 78,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 52,
+          "Maya": 50
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "27 Dec 2026, 12:20 PM IST",
     "events": [
       "Alex studied and boosted intelligence to 12.",
