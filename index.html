@@ -3,64 +3,138 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Auto-RSI Live Dashboard</title>
+  <title>Auto-RSI Command Center</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       background: #0b0e14;
       color: #e6edf3;
       font-family: system-ui, -apple-system, sans-serif;
       margin: 0;
-      padding: 20px;
+      padding: 16px;
     }
-    .container { max-width: 800px; margin: auto; }
-    h1 { color: #58a6ff; margin-bottom: 5px; }
-    .subtitle { color: #8b949e; font-size: 14px; margin-bottom: 24px; }
+    .container { max-width: 1150px; margin: auto; }
+    h1 { color: #58a6ff; margin: 0 0 4px 0; font-size: 24px; }
+    .subtitle { color: #8b949e; font-size: 13px; margin-bottom: 18px; }
+    
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
     .stat-card {
       background: #161b22;
       border: 1px solid #30363d;
       border-radius: 10px;
+      padding: 14px;
+    }
+    .stat-label { color: #8b949e; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value { font-size: 22px; font-weight: bold; margin-top: 6px; color: #3fb950; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
       padding: 16px;
     }
-    .stat-label { color: #8b949e; font-size: 12px; text-transform: uppercase; }
-    .stat-value { font-size: 26px; font-weight: bold; margin-top: 6px; color: #3fb950; }
+    .panel h3 { margin: 0 0 12px 0; font-size: 16px; color: #e6edf3; border-bottom: 1px solid #30363d; padding-bottom: 8px; }
+
+    /* Activity Logs */
+    .log-list { max-height: 500px; overflow-y: auto; padding-right: 4px; }
     .log-card {
-      background: #161b22;
+      background: #0d1117;
       border: 1px solid #30363d;
       border-left: 4px solid #3fb950;
       border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
     }
     .log-card.kept { border-left-color: #d29922; }
-    .log-header {
-      display: flex;
-      justify-content: space-between;
-      font-weight: bold;
-      margin-bottom: 6px;
-    }
-    .badge {
+    .log-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 14px; }
+    .badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: #238636; color: #fff; }
+    .badge.kept { background: #9e6a03; }
+    .time { color: #8b949e; font-size: 11px; margin: 4px 0 6px 0; }
+    .note { font-size: 13px; color: #c9d1d9; margin-bottom: 6px; }
+    .meta-row { font-size: 11px; color: #79c0ff; font-family: monospace; margin-top: 4px; }
+    .trials {
+      margin-top: 8px;
+      padding: 6px 8px;
+      background: #161b22;
+      border-radius: 6px;
       font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 12px;
+      font-family: monospace;
+      color: #8b949e;
+    }
+
+    /* Chatbot / Test Console */
+    .chat-box {
+      height: 360px;
+      overflow-y: auto;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .msg {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+      max-width: 90%;
+      white-space: pre-wrap;
+    }
+    .msg.bot { background: #1f2937; color: #e6edf3; align-self: flex-start; border: 1px solid #30363d; }
+    .msg.user { background: #1f6feb; color: #fff; align-self: flex-end; }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input-row input {
+      flex: 1;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      outline: none;
+    }
+    .chat-input-row button {
       background: #238636;
       color: #fff;
+      border: none;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
     }
-    .badge.kept { background: #9e6a03; }
-    .time { color: #8b949e; font-size: 12px; margin-bottom: 6px; }
-    .note { font-size: 14px; color: #c9d1d9; }
-    .weights { font-family: monospace; font-size: 12px; color: #79c0ff; margin-top: 6px; }
+    .quick-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .qbtn {
+      background: #21262d;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .qbtn:hover { background: #30363d; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>🤖 Auto-RSI Engine</h1>
-    <div class="subtitle">Zero-API • Autonomous Self-Improvement • Live Cloud Logs</div>
+    <h1>🤖 Auto-RSI Command Center</h1>
+    <div class="subtitle">Zero-API • Autonomous Self-Improvement • Live Background Logs & Tester</div>
 
     <div class="stats">
       <div class="stat-card">
@@ -73,41 +147,150 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Last Updated</div>
-        <div class="stat-value" id="lastTime" style="font-size:15px; color:#e6edf3;">-</div>
+        <div class="stat-value" id="lastTime" style="font-size:13px; color:#e6edf3;">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Current Weights</div>
+        <div class="stat-value" id="weightBox" style="font-size:11px; color:#79c0ff; font-family:monospace;">-</div>
       </div>
     </div>
 
-    <h3>Recent Improvement Cycles</h3>
-    <div id="logs">Loading logs...</div>
+    <div class="layout">
+      <!-- LEFT: Detailed Background Activity -->
+      <div class="panel">
+        <h3>📋 Background Activity & Past History</h3>
+        <div class="log-list" id="logs">Loading logs...</div>
+      </div>
+
+      <!-- RIGHT: Live Test Chatbot -->
+      <div class="panel">
+        <h3>💬 Bot Live Tester (Chatbot)</h3>
+        <div class="quick-btns">
+          <button class="qbtn" onclick="askBot('status')">Status</button>
+          <button class="qbtn" onclick="askBot('test 2.5')">Test x=2.5</button>
+          <button class="qbtn" onclick="askBot('test 5')">Test x=5</button>
+          <button class="qbtn" onclick="askBot('history')">History</button>
+          <button class="qbtn" onclick="askBot('help')">Help</button>
+        </div>
+        <div class="chat-box" id="chatBox">
+          <div class="msg bot">Namaste! Main tera live RSI tester hoon.\nYahan type kar:\n• <b>test 3.2</b> (koi bhi number daal kar accuracy check karo)\n• <b>status</b> (current brain info)\n• <b>history</b> (pichle runs ka summary)</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="userInput" placeholder="Type: test 4.5 ya status..." onkeydown="if(event.key==='Enter') sendMessage()" />
+          <button onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
+    let globalLogs = [];
+    let latestWeights = [0, 0, 0, 0];
+
+    function targetFormula(x) {
+      return 3.5 * Math.sin(x) + 1.2 * (x * x) - 4.0 * x + 2.5;
+    }
+
+    function predict(x, w) {
+      return w[0] * Math.sin(x) + w[1] * (x * x) + w[2] * x + w[3];
+    }
+
     async function loadLogs() {
       try {
         const res = await fetch('logs.json?t=' + Date.now());
         const logs = await res.json();
         if (!logs.length) return;
 
+        globalLogs = logs;
+        latestWeights = logs[0].weights;
+
         document.getElementById('genCount').innerText = 'Gen #' + logs[0].generation;
         document.getElementById('bestScore').innerText = logs[0].new_score + '%';
         document.getElementById('lastTime').innerText = logs[0].time;
+        document.getElementById('weightBox').innerText = `[${latestWeights.join(', ')}]`;
 
-        const html = logs.map(log => `
-          <div class="log-card ${log.status === 'KEPT_BEST' ? 'kept' : ''}">
-            <div class="log-header">
-              <span>Generation #${log.generation}</span>
-              <span class="badge ${log.status === 'KEPT_BEST' ? 'kept' : ''}">${log.status}</span>
+        const html = logs.map(log => {
+          const trialText = log.sample_trials && log.sample_trials.length
+            ? log.sample_trials.map(t => `Trial #${t.trial}: ${t.score}% (err ${t.error}) → ${t.result}`).join('<br>')
+            : `Mutations tested: ${log.trials_tested || 100}`;
+
+          return `
+            <div class="log-card ${log.status === 'KEPT_BEST' ? 'kept' : ''}">
+              <div class="log-header">
+                <span>Generation #${log.generation}</span>
+                <span class="badge ${log.status === 'KEPT_BEST' ? 'kept' : ''}">${log.status}</span>
+              </div>
+              <div class="time">🕒 ${log.time}</div>
+              <div class="note">${log.note}</div>
+              <div class="meta-row">Score: ${log.old_score}% → ${log.new_score}% | Avg Error: ${log.error}</div>
+              <div class="meta-row">Weights: [${log.weights.join(', ')}]</div>
+              <div class="trials">${trialText}</div>
             </div>
-            <div class="time">🕒 ${log.time}</div>
-            <div class="note">${log.note}</div>
-            <div class="weights">Weights: [${log.weights.join(', ')}]</div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
         document.getElementById('logs').innerHTML = html;
       } catch (e) {
-        document.getElementById('logs').innerText = 'Abhi koi run nahi hua hai. GitHub Actions se pehla run trigger karo!';
+        document.getElementById('logs').innerText = 'Logs load nahi hue. Ek baar GitHub Actions se workflow run karo!';
       }
     }
+
+    function addMsg(text, type) {
+      const box = document.getElementById('chatBox');
+      const div = document.createElement('div');
+      div.className = 'msg ' + type;
+      div.innerHTML = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function askBot(cmd) {
+      document.getElementById('userInput').value = cmd;
+      sendMessage();
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+      input.value = '';
+      addMsg(raw, 'user');
+
+      const text = raw.toLowerCase();
+
+      if (!globalLogs.length) {
+        addMsg("Abhi data load nahi hua hai. Pehle GitHub Actions se ek run complete karo.", 'bot');
+        return;
+      }
+
+      const latest = globalLogs[0];
+
+      if (text === 'status') {
+        addMsg(
+          `📊 <b>Current Status</b>\nGeneration: #${latest.generation}\nAccuracy: ${latest.new_score}%\nAvg Error: ${latest.error}\nWeights: [${latest.weights.join(', ')}]\nLast Run: ${latest.time}`,
+          'bot'
+        );
+      } else if (text === 'history') {
+        const summary = globalLogs.slice(0, 5).map(l => `• Gen #${l.generation}: ${l.new_score}% (${l.status})`).join('\n');
+        addMsg(`🕒 <b>Last 5 Generations:</b>\n${summary}`, 'bot');
+      } else if (text.startsWith('test') || !isNaN(parseFloat(text))) {
+        const numMatch = text.match(/-?\d+(\.\d+)?/);
+        if (!numMatch) {
+          addMsg("Koi number do, jaise: <b>test 3.5</b>", 'bot');
+          return;
+        }
+        const x = parseFloat(numMatch[0]);
+        const actual = targetFormula(x);
+        const botPred = predict(x, latestWeights);
+        const diff = Math.abs(actual - botPred);
+        addMsg(
+          `🧪 <b>Live Test for x = ${x}</b>\nAsli Answer: ${actual.toFixed(4)}\nBot ka Guess: ${botPred.toFixed(4)}\nFarq (Error): ${diff.toFixed(4)}\n\n<i>Jitna chhota farq, utna smart bot!</i>`,
+          'bot'
+        );
+      } else {
+        addMsg("Available commands:\n• <b>status</b> – bot ka current level\n• <b>test 4.2</b> – live accuracy test\n• <b>history</b> – last 5 runs", 'bot');
+      }
+    }
+
     loadLogs();
   </script>
 </body>
