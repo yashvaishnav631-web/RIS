@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Auto-RSI Living AI Command Center</title>
+  <title>Autonomous AI Society (4 Bots)</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -20,7 +20,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     h1 { color: #58a6ff; margin: 0; font-size: 24px; }
     .subtitle { color: #8b949e; font-size: 13px; margin-top: 4px; }
@@ -44,46 +44,47 @@
       animation: pulse 1.6s infinite;
     }
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.2); }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
     }
 
-    .stats {
+    .bots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
-    .stat-card {
+    .bot-card {
       background: #161b22;
       border: 1px solid #30363d;
       border-radius: 10px;
       padding: 14px;
     }
-    .stat-label { color: #8b949e; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .stat-value { font-size: 22px; font-weight: bold; margin-top: 6px; color: #3fb950; }
-    .stat-sub { font-size: 11px; color: #8b949e; margin-top: 4px; }
-
-    .mind-bar {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-left: 4px solid #58a6ff;
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      font-size: 13px;
+    .bot-card.male { border-top: 3px solid #58a6ff; }
+    .bot-card.female { border-top: 3px solid #f778ba; }
+    .bot-name { font-size: 18px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+    .gender-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; background: #21262d; color: #8b949e; }
+    .trait { font-size: 12px; color: #a371f7; margin: 4px 0 8px 0; }
+    .stat-line { font-size: 12px; color: #c9d1d9; margin: 3px 0; }
+    .partner-line { font-size: 12px; color: #ff7b72; font-weight: 600; margin-top: 6px; }
+    .activity-box {
+      margin-top: 8px;
+      padding: 6px 8px;
+      background: #0d1117;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #8b949e;
+      font-style: italic;
     }
-    .mind-bar b { color: #58a6ff; }
 
     .layout {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.4fr 1fr;
       gap: 16px;
     }
     @media (max-width: 900px) {
       .layout { grid-template-columns: 1fr; }
     }
-
     .panel {
       background: #161b22;
       border: 1px solid #30363d;
@@ -93,43 +94,26 @@
     .panel h3 {
       margin: 0 0 12px 0;
       font-size: 15px;
-      color: #e6edf3;
       border-bottom: 1px solid #30363d;
       padding-bottom: 8px;
     }
-
-    /* Activity Logs */
-    .log-list { max-height: 520px; overflow-y: auto; padding-right: 4px; }
+    .log-list { max-height: 460px; overflow-y: auto; padding-right: 4px; }
     .log-card {
       background: #0d1117;
       border: 1px solid #30363d;
-      border-left: 4px solid #3fb950;
+      border-left: 4px solid #58a6ff;
       border-radius: 8px;
       padding: 12px;
       margin-bottom: 10px;
     }
-    .log-card.stable { border-left-color: #d29922; }
-    .log-header { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 14px; }
-    .badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: #238636; color: #fff; }
-    .badge.stable { background: #9e6a03; }
-    .time { color: #8b949e; font-size: 11px; margin: 4px 0 6px 0; }
-    .mode-tag { font-size: 11px; color: #a371f7; font-weight: 600; margin-bottom: 4px; }
-    .note { font-size: 13px; color: #c9d1d9; margin-bottom: 6px; }
-    .thought { font-size: 12px; color: #8b949e; font-style: italic; margin-bottom: 6px; }
-    .meta-row { font-size: 11px; color: #79c0ff; font-family: monospace; margin-top: 3px; }
-    .trials {
-      margin-top: 8px;
-      padding: 6px 8px;
-      background: #161b22;
-      border-radius: 6px;
-      font-size: 11px;
-      font-family: monospace;
-      color: #8b949e;
-    }
+    .log-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 13px; margin-bottom: 6px; }
+    .time { color: #8b949e; font-size: 11px; font-weight: normal; }
+    .event-item { font-size: 13px; color: #c9d1d9; margin: 4px 0; line-height: 1.4; }
+    .wedding { color: #ff7b72; font-weight: bold; }
 
-    /* Chatbot / Test Console */
+    /* Chatbot */
     .chat-box {
-      height: 380px;
+      height: 330px;
       overflow-y: auto;
       background: #0d1117;
       border: 1px solid #30363d;
@@ -144,12 +128,23 @@
       padding: 9px 12px;
       border-radius: 8px;
       font-size: 13px;
-      line-height: 1.45;
+      line-height: 1.4;
       max-width: 92%;
       white-space: pre-wrap;
     }
     .msg.bot { background: #1f2937; color: #e6edf3; align-self: flex-start; border: 1px solid #30363d; }
     .msg.user { background: #1f6feb; color: #fff; align-self: flex-end; }
+    .quick-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .qbtn {
+      background: #21262d;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .qbtn:hover { background: #30363d; }
     .chat-input-row { display: flex; gap: 8px; }
     .chat-input-row input {
       flex: 1;
@@ -169,102 +164,54 @@
       font-weight: bold;
       cursor: pointer;
     }
-    .quick-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .qbtn {
-      background: #21262d;
-      color: #c9d1d9;
-      border: 1px solid #30363d;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .qbtn:hover { background: #30363d; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header-row">
       <div>
-        <h1>Auto-RSI Living AI Command Center</h1>
-        <div class="subtitle">Zero-API • Self-Adaptive Memory • Autonomous Evolution Logs & Live Tester</div>
+        <h1>Autonomous AI Society</h1>
+        <div class="subtitle">Zero-API • 4 Living Bots (2 Male, 2 Female) • Social Memory & Evolution</div>
       </div>
-      <div class="live-pill"><span class="dot"></span> AUTONOMOUS MODE</div>
+      <div class="live-pill"><span class="dot"></span> <span id="cycleBadge">CYCLE #-</span></div>
     </div>
 
-    <div class="stats">
-      <div class="stat-card">
-        <div class="stat-label">Generation</div>
-        <div class="stat-value" id="genCount">-</div>
-        <div class="stat-sub" id="modeText">Waiting for cycle...</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Current Accuracy</div>
-        <div class="stat-value" id="bestScore">-</div>
-        <div class="stat-sub" id="errorText">Avg Error: -</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Hardest Weak Point</div>
-        <div class="stat-value" id="weakPoint" style="color:#f85149;">-</div>
-        <div class="stat-sub">Prioritized in next cycle</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Last Updated</div>
-        <div class="stat-value" id="lastTime" style="font-size:13px; color:#e6edf3;">-</div>
-        <div class="stat-sub" id="weightBox" style="font-family:monospace; color:#79c0ff;">Weights: -</div>
-      </div>
-    </div>
-
-    <div class="mind-bar" id="mindBar">
-      <b>Current Brain Activity:</b> Loading latest autonomous thought...
+    <div class="bots-grid" id="botsGrid">
+      Loading bot profiles...
     </div>
 
     <div class="layout">
-      <!-- LEFT: Detailed Background Activity -->
       <div class="panel">
-        <h3>Autonomous Activity & Evolution History</h3>
-        <div class="log-list" id="logs">Loading logs...</div>
+        <h3>Social Timeline & Background Activity</h3>
+        <div class="log-list" id="logs">Loading timeline...</div>
       </div>
 
-      <!-- RIGHT: Live Test Chatbot -->
       <div class="panel">
-        <h3>Live Bot Tester (Console)</h3>
+        <h3>World Inspector (Console)</h3>
         <div class="quick-btns">
-          <button class="qbtn" onclick="askBot('status')">Status</button>
-          <button class="qbtn" onclick="askBot('mistakes')">Mistakes</button>
-          <button class="qbtn" onclick="askBot('test 2.5')">Test x=2.5</button>
-          <button class="qbtn" onclick="askBot('test 5')">Test x=5</button>
-          <button class="qbtn" onclick="askBot('history')">History</button>
+          <button class="qbtn" onclick="ask('Alex')">Alex</button>
+          <button class="qbtn" onclick="ask('Ryan')">Ryan</button>
+          <button class="qbtn" onclick="ask('Maya')">Maya</button>
+          <button class="qbtn" onclick="ask('Zara')">Zara</button>
+          <button class="qbtn" onclick="ask('couples')">Couples</button>
         </div>
         <div class="chat-box" id="chatBox">
-          <div class="msg bot">Hello! I am your live RSI diagnostic console.
-Try these commands:
-• <b>status</b> — view current brain level & mode
-• <b>mistakes</b> — see weak points the bot is actively fixing
-• <b>test 3.2</b> — run a live accuracy check for any number
-• <b>history</b> — view the last 5 evolution cycles</div>
+          <div class="msg bot">Welcome to the AI Society Console!
+Type a bot's name (<b>Alex</b>, <b>Ryan</b>, <b>Maya</b>, <b>Zara</b>) to see their relationships, mood, and intelligence — or type <b>couples</b> to check marriages.</div>
         </div>
         <div class="chat-input-row">
-          <input type="text" id="userInput" placeholder="Type: test 4.5, status, mistakes..." onkeydown="if(event.key==='Enter') sendMessage()" />
-          <button onclick="sendMessage()">Send</button>
+          <input type="text" id="userInput" placeholder="Ask: Alex, Maya, couples, summary..." onkeydown="if(event.key==='Enter') sendMessage()" />
+          <button onclick="sendMessage()">Ask</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    let latestBots = {};
     let globalLogs = [];
-    let latestWeights = [0, 0, 0, 0];
 
-    function targetFormula(x) {
-      return 3.5 * Math.sin(x) + 1.2 * (x * x) - 4.0 * x + 2.5;
-    }
-
-    function predict(x, w) {
-      return w[0] * Math.sin(x) + w[1] * (x * x) + w[2] * x + w[3];
-    }
-
-    async function loadLogs() {
+    async function loadWorld() {
       try {
         const res = await fetch('logs.json?t=' + Date.now());
         const logs = await res.json();
@@ -272,44 +219,39 @@ Try these commands:
 
         globalLogs = logs;
         const latest = logs[0];
-        latestWeights = latest.weights;
+        latestBots = latest.bots_snapshot || {};
 
-        document.getElementById('genCount').innerText = 'Gen #' + latest.generation;
-        document.getElementById('modeText').innerText = latest.mode || 'STANDARD';
-        document.getElementById('bestScore').innerText = latest.new_score + '%';
-        document.getElementById('errorText').innerText = 'Avg Error: ' + latest.error;
-        document.getElementById('weakPoint').innerText = latest.worst_point !== undefined ? 'x = ' + latest.worst_point : 'None';
-        document.getElementById('lastTime').innerText = latest.time;
-        document.getElementById('weightBox').innerText = '[' + latestWeights.join(', ') + ']';
-        document.getElementById('mindBar').innerHTML =
-          `<b>Current Brain Thought:</b> ${latest.thought || latest.note} <br><span style="color:#8b949e; font-size:12px;">${latest.next_goal || ''}</span>`;
+        document.getElementById('cycleBadge').innerText = `CYCLE #${latest.cycle} • ${latest.time}`;
 
-        const html = logs.map(log => {
-          const isStable = log.status === 'STABLE' || log.status === 'KEPT_BEST';
-          const trialText = log.sample_trials && log.sample_trials.length
-            ? log.sample_trials.map(t => `Trial #${t.trial}: ${t.score}% (err ${t.error}) -> ${t.result}`).join('<br>')
-            : `Mutations tested: ${log.trials_tested || 150}`;
-
-          return `
-            <div class="log-card ${isStable ? 'stable' : ''}">
-              <div class="log-header">
-                <span>Generation #${log.generation}</span>
-                <span class="badge ${isStable ? 'stable' : ''}">${log.status}</span>
-              </div>
-              <div class="time">Time: ${log.time}</div>
-              ${log.mode ? `<div class="mode-tag">Strategy: ${log.mode}</div>` : ''}
-              <div class="note">${log.note}</div>
-              ${log.thought ? `<div class="thought">"${log.thought}"</div>` : ''}
-              <div class="meta-row">Score: ${log.old_score}% -> ${log.new_score}% | Avg Error: ${log.error}</div>
-              <div class="meta-row">Weak Points Tracked: [${(log.weak_points || []).join(', ')}]</div>
-              <div class="meta-row">Weights: [${log.weights.join(', ')}]</div>
-              <div class="trials">${trialText}</div>
+        // Render 4 bot cards
+        const gridHtml = Object.entries(latestBots).map(([name, b]) => `
+          <div class="bot-card ${b.gender.toLowerCase()}">
+            <div class="bot-name">
+              <span>${name}</span>
+              <span class="gender-badge">${b.gender}</span>
             </div>
-          `;
-        }).join('');
-        document.getElementById('logs').innerHTML = html;
+            <div class="trait">${b.trait}</div>
+            <div class="stat-line">Mood: <b>${b.mood}%</b> | Energy: <b>${b.energy}%</b></div>
+            <div class="stat-line">Intelligence: <b>${b.intelligence}</b></div>
+            <div class="partner-line">${b.partner ? `Married to ${b.partner}` : 'Status: Single'}</div>
+            <div class="activity-box">"${b.activity}"</div>
+          </div>
+        `).join('');
+        document.getElementById('botsGrid').innerHTML = gridHtml;
+
+        // Render timeline
+        const logsHtml = logs.map(log => `
+          <div class="log-card">
+            <div class="log-header">
+              <span>Cycle #${log.cycle}</span>
+              <span class="time">${log.time}</span>
+            </div>
+            ${log.events.map(ev => `<div class="event-item ${ev.includes('WEDDING') ? 'wedding' : ''}">• ${ev}</div>`).join('')}
+          </div>
+        `).join('');
+        document.getElementById('logs').innerHTML = logsHtml;
       } catch (e) {
-        document.getElementById('logs').innerText = 'No logs found yet. Trigger one workflow run from GitHub Actions!';
+        document.getElementById('logs').innerText = 'No world data yet. Run the GitHub Actions workflow once!';
       }
     }
 
@@ -322,7 +264,7 @@ Try these commands:
       box.scrollTop = box.scrollHeight;
     }
 
-    function askBot(cmd) {
+    function ask(cmd) {
       document.getElementById('userInput').value = cmd;
       sendMessage();
     }
@@ -334,48 +276,42 @@ Try these commands:
       input.value = '';
       addMsg(raw, 'user');
 
-      const text = raw.toLowerCase();
-
-      if (!globalLogs.length) {
-        addMsg("No data loaded yet. Run the GitHub Actions workflow first.", 'bot');
+      const q = raw.toLowerCase();
+      if (!Object.keys(latestBots).length) {
+        addMsg('World has not started yet. Trigger the workflow from GitHub Actions.', 'bot');
         return;
       }
 
-      const latest = globalLogs[0];
-
-      if (text === 'status') {
-        addMsg(
-          `<b>Current Brain Status</b>\nGeneration: #${latest.generation}\nMode: ${latest.mode || 'STANDARD'}\nAccuracy: ${latest.new_score}%\nAvg Error: ${latest.error}\nWeights: [${latest.weights.join(', ')}]\nLast Run: ${latest.time}`,
-          'bot'
-        );
-      } else if (text === 'mistakes') {
-        addMsg(
-          `<b>Active Mistake Memory</b>\nHardest Point: x = ${latest.worst_point ?? 'N/A'} (error: ${latest.worst_error ?? 'N/A'})\nTracked Weak Points: [${(latest.weak_points || []).join(', ')}]\n\nThe engine double-weights these points in the next cycle to force self-correction.`,
-          'bot'
-        );
-      } else if (text === 'history') {
-        const summary = globalLogs.slice(0, 5).map(l => `• Gen #${l.generation}: ${l.new_score}% (${l.status})`).join('\n');
-        addMsg(`<b>Last 5 Generations:</b>\n${summary}`, 'bot');
-      } else if (text.startsWith('test') || !isNaN(parseFloat(text))) {
-        const numMatch = text.match(/-?\d+(\.\d+)?/);
-        if (!numMatch) {
-          addMsg("Please provide a number, for example: <b>test 3.5</b>", 'bot');
-          return;
+      if (q === 'couples' || q === 'married') {
+        const married = [];
+        for (const [name, b] of Object.entries(latestBots)) {
+          if (b.partner && name < b.partner) married.push(`${name} ❤️ ${b.partner}`);
         }
-        const x = parseFloat(numMatch[0]);
-        const actual = targetFormula(x);
-        const botPred = predict(x, latestWeights);
-        const diff = Math.abs(actual - botPred);
+        addMsg(married.length ? `<b>Married Couples:</b>\n${married.join('\n')}` : 'No marriages yet! Relationships need to reach 90/100.', 'bot');
+        return;
+      }
+
+      if (q === 'summary') {
+        const lines = Object.entries(latestBots).map(([n, b]) => `• <b>${n}</b> (${b.gender}): Mood ${b.mood}%, IQ ${b.intelligence}, ${b.partner ? 'Married to ' + b.partner : 'Single'}`);
+        addMsg(`<b>Society Summary:</b>\n${lines.join('\n')}`, 'bot');
+        return;
+      }
+
+      const matchName = Object.keys(latestBots).find(n => n.toLowerCase() === q);
+      if (matchName) {
+        const b = latestBots[matchName];
+        const rels = Object.entries(b.relationships).map(([other, val]) => `  - ${other}: ${val}/100`).join('\n');
         addMsg(
-          `<b>Live Test for x = ${x}</b>\nTarget Value: ${actual.toFixed(4)}\nBot Prediction: ${botPred.toFixed(4)}\nAbsolute Error: ${diff.toFixed(4)}\n\n<i>Lower error means higher intelligence.</i>`,
+          `<b>${matchName} (${b.gender})</b>\nTrait: ${b.trait}\nMood: ${b.mood}% | Energy: ${b.energy}%\nIntelligence: ${b.intelligence}\nPartner: ${b.partner || 'Single'}\nActivity: "${b.activity}"\n\n<b>Relationships:</b>\n${rels}`,
           'bot'
         );
-      } else {
-        addMsg("Available commands:\n• <b>status</b> — current bot level\n• <b>mistakes</b> — weak points being fixed\n• <b>test 4.2</b> — live accuracy test\n• <b>history</b> — last 5 evolution cycles", 'bot');
+        return;
       }
+
+      addMsg('Try typing a name (<b>Alex</b>, <b>Ryan</b>, <b>Maya</b>, <b>Zara</b>), <b>couples</b>, or <b>summary</b>.', 'bot');
     }
 
-    loadLogs();
+    loadWorld();
   </script>
 </body>
 </html>
