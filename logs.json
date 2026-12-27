@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "27 Dec 2026, 12:12 PM IST",
+    "events": [
+      "Alex wrote in their journal (Mood: 81%).",
+      "Ryan studied and boosted intelligence to 12.",
+      "Maya wrote in their journal (Mood: 84%).",
+      "Zara wrote in their journal (Mood: 74%).",
+      "Alex and Maya shared jokes and spent quality time together. (Bond: 56/100, +6)",
+      "Zara and Ryan had a minor argument. (Bond: 42/100, -8)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 84,
+        "energy": 85,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Ryan": 50,
+          "Maya": 56,
+          "Zara": 50
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 76,
+        "energy": 72,
+        "intelligence": 12,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 50,
+          "Maya": 50,
+          "Zara": 42
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 87,
+        "energy": 90,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 56,
+          "Ryan": 50,
+          "Zara": 50
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 70,
+        "energy": 88,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 42,
+          "Maya": 50
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "27 Dec 2026, 12:07 PM IST",
     "events": [
       "Alex rested and recovered energy to 100%.",
