@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "27 Dec 2026, 11:13 PM IST",
+    "events": [
+      "Alex rested and recovered energy to 100%.",
+      "Ryan rested and recovered energy to 95%.",
+      "Maya studied and boosted intelligence to 13.",
+      "Zara rested and recovered energy to 100%.",
+      "Zara and Maya had a deep conversation about life and AI. (Bond: 57/100, +7)",
+      "Ryan and Maya had a minor argument. (Bond: 39/100, -11)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 80,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Ryan": 50,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 79,
+        "energy": 95,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 50,
+          "Maya": 39,
+          "Zara": 50
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 75,
+        "energy": 82,
+        "intelligence": 13,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 39,
+          "Zara": 57
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 80,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Maya": 57
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "27 Dec 2026, 04:27 PM IST",
     "events": [
       "Alex wrote in their journal (Mood: 79%).",
