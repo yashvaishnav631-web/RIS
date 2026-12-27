@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "28 Dec 2026, 03:19 AM IST",
+    "events": [
+      "Alex wrote in their journal (Mood: 78%).",
+      "Ryan wrote in their journal (Mood: 82%).",
+      "Maya wrote in their journal (Mood: 80%).",
+      "Zara studied and boosted intelligence to 11.",
+      "Alex and Ryan had a deep conversation about life and AI. (Bond: 61/100, +11)",
+      "Zara and Alex had a deep conversation about life and AI. (Bond: 61/100, +11)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 88,
+        "energy": 85,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Ryan": 61,
+          "Maya": 50,
+          "Zara": 61
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 87,
+        "energy": 80,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 61,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 80,
+        "energy": 90,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Zara": 50
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 77,
+        "energy": 80,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 61,
+          "Ryan": 50,
+          "Maya": 50
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "27 Dec 2026, 11:13 PM IST",
     "events": [
       "Alex rested and recovered energy to 100%.",
