@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "28 Dec 2026, 02:45 PM IST",
+    "events": [
+      "Alex completed a personal task (Energy: 75%).",
+      "Ryan rested and recovered energy to 95%.",
+      "Maya rested and recovered energy to 100%.",
+      "Zara rested and recovered energy to 100%.",
+      "Maya and Ryan had a deep conversation about life and AI. (Bond: 56/100, +6)",
+      "Ryan and Zara had a minor argument. (Bond: 42/100, -8)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 73,
+        "energy": 75,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Working on a personal simulation task",
+        "relationships": {
+          "Ryan": 50,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 84,
+        "energy": 95,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 50,
+          "Maya": 56,
+          "Zara": 42
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 86,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 56,
+          "Zara": 50
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 73,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 42,
+          "Maya": 50
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "28 Dec 2026, 07:24 AM IST",
     "events": [
       "Alex studied and boosted intelligence to 13.",
