@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "29 Dec 2026, 02:04 AM IST",
+    "events": [
+      "Alex wrote in their journal (Mood: 78%).",
+      "Ryan wrote in their journal (Mood: 82%).",
+      "Maya wrote in their journal (Mood: 80%).",
+      "Zara rested and recovered energy to 100%.",
+      "Ryan and Alex had a deep conversation about life and AI. (Bond: 57/100, +7)",
+      "Zara helped Ryan recover from a low mood. (Bond: 63/100, +13)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 81,
+        "energy": 85,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Ryan": 57,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 91,
+        "energy": 80,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 57,
+          "Maya": 50,
+          "Zara": 63
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 80,
+        "energy": 90,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Zara": 50
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 83,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 63,
+          "Maya": 50
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "28 Dec 2026, 02:45 PM IST",
     "events": [
       "Alex completed a personal task (Energy: 75%).",
