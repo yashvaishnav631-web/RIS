@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "28 Dec 2026, 07:24 AM IST",
+    "events": [
+      "Alex studied and boosted intelligence to 13.",
+      "Ryan completed a personal task (Energy: 70%).",
+      "Maya rested and recovered energy to 100%.",
+      "Zara completed a personal task (Energy: 78%).",
+      "Alex and Maya had a minor argument. (Bond: 41/100, -9)",
+      "Alex and Maya shared jokes and spent quality time together. (Bond: 49/100, +8)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 74,
+        "energy": 77,
+        "intelligence": 13,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Ryan": 50,
+          "Maya": 49,
+          "Zara": 50
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 78,
+        "energy": 70,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Working on a personal simulation task",
+        "relationships": {
+          "Alex": 50,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 82,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 49,
+          "Ryan": 50,
+          "Zara": 50
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 70,
+        "energy": 78,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Working on a personal simulation task",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Maya": 50
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "28 Dec 2026, 03:19 AM IST",
     "events": [
       "Alex wrote in their journal (Mood: 78%).",
