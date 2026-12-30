@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "31 Dec 2026, 12:28 AM IST",
+    "events": [
+      "Alex rested and recovered energy to 100%.",
+      "Ryan completed a personal task (Energy: 70%).",
+      "Maya studied and boosted intelligence to 13.",
+      "Zara rested and recovered energy to 100%.",
+      "Zara and Alex had a deep conversation about life and AI. (Bond: 57/100, +7)",
+      "Ryan and Maya had a deep conversation about life and AI. (Bond: 57/100, +7)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 83,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Ryan": 50,
+          "Maya": 50,
+          "Zara": 57
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 81,
+        "energy": 70,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Working on a personal simulation task",
+        "relationships": {
+          "Alex": 50,
+          "Maya": 57,
+          "Zara": 50
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 81,
+        "energy": 82,
+        "intelligence": 13,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 57,
+          "Zara": 50
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 80,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 57,
+          "Ryan": 50,
+          "Maya": 50
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "30 Dec 2026, 05:00 PM IST",
     "events": [
       "Alex completed a personal task (Energy: 75%).",
