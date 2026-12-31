@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "31 Dec 2026, 06:20 AM IST",
+    "events": [
+      "Alex studied and boosted intelligence to 13.",
+      "Ryan completed a personal task (Energy: 70%).",
+      "Maya completed a personal task (Energy: 80%).",
+      "Zara studied and boosted intelligence to 13.",
+      "Maya and Alex debated logic vs emotions. (Bond: 48/100, -2)",
+      "Ryan and Alex debated logic vs emotions. (Bond: 51/100, +1)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 74,
+        "energy": 77,
+        "intelligence": 13,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Ryan": 51,
+          "Maya": 48,
+          "Zara": 50
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 78,
+        "energy": 70,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Working on a personal simulation task",
+        "relationships": {
+          "Alex": 51,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 75,
+        "energy": 80,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Working on a personal simulation task",
+        "relationships": {
+          "Alex": 48,
+          "Ryan": 50,
+          "Zara": 50
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 72,
+        "energy": 80,
+        "intelligence": 13,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Maya": 50
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "31 Dec 2026, 12:28 AM IST",
     "events": [
       "Alex rested and recovered energy to 100%.",
