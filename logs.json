@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "31 Dec 2026, 11:10 PM IST",
+    "events": [
+      "Alex completed a personal task (Energy: 75%).",
+      "Ryan rested and recovered energy to 95%.",
+      "Maya rested and recovered energy to 100%.",
+      "Zara studied and boosted intelligence to 11.",
+      "Zara helped Maya recover from a low mood. (Bond: 57/100, +7)",
+      "Alex helped Zara recover from a low mood. (Bond: 58/100, +8)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 77,
+        "energy": 75,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Working on a personal simulation task",
+        "relationships": {
+          "Ryan": 50,
+          "Maya": 50,
+          "Zara": 58
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 85,
+        "energy": 95,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 50,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 86,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Zara": 57
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 79,
+        "energy": 80,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 58,
+          "Ryan": 50,
+          "Maya": 57
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "31 Dec 2026, 02:23 PM IST",
     "events": [
       "Alex rested and recovered energy to 100%.",
