@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "01 Jan 2027, 04:34 AM IST",
+    "events": [
+      "Alex wrote in their journal (Mood: 78%).",
+      "Ryan studied and boosted intelligence to 12.",
+      "Maya studied and boosted intelligence to 11.",
+      "Zara studied and boosted intelligence to 13.",
+      "Ryan and Zara had a deep conversation about life and AI. (Bond: 59/100, +9)",
+      "Ryan and Alex debated logic vs emotions. (Bond: 55/100, +5)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 80,
+        "energy": 85,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Ryan": 55,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 86,
+        "energy": 72,
+        "intelligence": 12,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 55,
+          "Maya": 50,
+          "Zara": 59
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 78,
+        "energy": 82,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Zara": 50
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 76,
+        "energy": 80,
+        "intelligence": 13,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 59,
+          "Maya": 50
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "31 Dec 2026, 11:10 PM IST",
     "events": [
       "Alex completed a personal task (Energy: 75%).",
