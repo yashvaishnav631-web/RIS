@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "01 Jan 2027, 07:54 PM IST",
+    "events": [
+      "Alex wrote in their journal (Mood: 77%).",
+      "Ryan rested and recovered energy to 95%.",
+      "Maya rested and recovered energy to 100%.",
+      "Zara wrote in their journal (Mood: 76%).",
+      "Maya and Zara debated logic vs emotions. (Bond: 48/100, -2)",
+      "Ryan and Alex shared jokes and spent quality time together. (Bond: 55/100, +5)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 79,
+        "energy": 85,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Ryan": 55,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 87,
+        "energy": 95,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 55,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 82,
+        "energy": 100,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Recharging energy and reflecting",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Zara": 48
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 75,
+        "energy": 88,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Maya": 48
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "01 Jan 2027, 10:31 AM IST",
     "events": [
       "Alex wrote in their journal (Mood: 81%).",
