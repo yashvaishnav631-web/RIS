@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "02 Jan 2027, 07:55 AM IST",
+    "events": [
+      "Alex completed a personal task (Energy: 75%).",
+      "Ryan completed a personal task (Energy: 70%).",
+      "Maya studied and boosted intelligence to 13.",
+      "Zara wrote in their journal (Mood: 78%).",
+      "Maya and Zara shared jokes and spent quality time together. (Bond: 56/100, +6)",
+      "Ryan and Alex debated logic vs emotions. (Bond: 55/100, +5)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 75,
+        "energy": 75,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Working on a personal simulation task",
+        "relationships": {
+          "Ryan": 55,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 80,
+        "energy": 70,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Working on a personal simulation task",
+        "relationships": {
+          "Alex": 55,
+          "Maya": 50,
+          "Zara": 50
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 81,
+        "energy": 82,
+        "intelligence": 13,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Zara": 56
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 81,
+        "energy": 88,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Maya": 56
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "02 Jan 2027, 03:25 AM IST",
     "events": [
       "Alex rested and recovered energy to 100%.",
