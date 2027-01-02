@@ -1,6 +1,76 @@
 [
   {
     "cycle": 1,
+    "time": "02 Jan 2027, 04:32 PM IST",
+    "events": [
+      "Alex studied and boosted intelligence to 12.",
+      "Ryan wrote in their journal (Mood: 84%).",
+      "Maya wrote in their journal (Mood: 80%).",
+      "Zara studied and boosted intelligence to 11.",
+      "Ryan and Zara shared jokes and spent quality time together. (Bond: 55/100, +5)",
+      "Zara and Alex shared jokes and spent quality time together. (Bond: 59/100, +9)"
+    ],
+    "bots_snapshot": {
+      "Alex": {
+        "gender": "Male",
+        "trait": "Logical & Ambitious",
+        "mood": 79,
+        "energy": 77,
+        "intelligence": 12,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Ryan": 50,
+          "Maya": 50,
+          "Zara": 59
+        }
+      },
+      "Ryan": {
+        "gender": "Male",
+        "trait": "Creative & Social",
+        "mood": 86,
+        "energy": 80,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 50,
+          "Maya": 50,
+          "Zara": 55
+        }
+      },
+      "Maya": {
+        "gender": "Female",
+        "trait": "Curious & Empathetic",
+        "mood": 80,
+        "energy": 90,
+        "intelligence": 10,
+        "partner": null,
+        "activity": "Journaled thoughts about recent events",
+        "relationships": {
+          "Alex": 50,
+          "Ryan": 50,
+          "Zara": 50
+        }
+      },
+      "Zara": {
+        "gender": "Female",
+        "trait": "Bold & Analytical",
+        "mood": 78,
+        "energy": 80,
+        "intelligence": 11,
+        "partner": null,
+        "activity": "Studied new problem-solving patterns",
+        "relationships": {
+          "Alex": 59,
+          "Ryan": 55,
+          "Maya": 50
+        }
+      }
+    }
+  },
+  {
+    "cycle": 1,
     "time": "02 Jan 2027, 07:55 AM IST",
     "events": [
       "Alex completed a personal task (Energy: 75%).",
